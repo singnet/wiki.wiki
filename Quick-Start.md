@@ -44,6 +44,8 @@ The following contracts (in combination with the SingularityNET ERC-20 token) co
 * Acts as liaison between consumer and service
 * Passes requests through to service if they are accompanied by a valid Job instance address and consumer signature (valid meaning the Job instance is in the FUNDED state and the signature validates against the Job instance address)
 * Completes each service invocation on-chain after returning service's response (updating Job instance state to COMPLETED and transferring AGI from the Job instance to the service owner)
-* Utilizes events emitted from Agent instance to maintain a local cache of known Job instances and their states
+* Utilizes events emitted from Agent instance to maintain a local cache of known Job instances associated with this service and their states
 
 #### Service ([example code](https://github.com/singnet/alpha-service-example))
+* Services consumer's requests passed through by the daemon
+* Need not be aware of the blockchain for any reason
