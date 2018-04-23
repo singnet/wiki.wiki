@@ -35,16 +35,16 @@ The following contracts (in combination with the SingularityNET ERC-20 token) co
 * Authority on the price for the given service invocation
 * Consumer's primary callee for blockchain interactions and transactions (e.g. fundJob)
 
-#### Dapp ([code](https://github.com/singnet/alpha-dapp))
-* Provides a user interface for exploring the list of named services in the registry
-* Enables interaction with the example service using MetaMask and the known API schema of the example service
-
 #### Daemon ([code](https://github.com/singnet/alpha-daemon))
 * Associated with a given Agent instance on the network and a given wallet to use for transacting on the blockchain
 * Acts as liaison between consumer and service
 * Passes requests through to service if they are accompanied by a valid Job instance address and consumer signature (valid meaning the Job instance is in the FUNDED state and the signature validates against the Job instance address)
 * Completes each service invocation on-chain after returning service's response (updating Job instance state to COMPLETED and transferring AGI from the Job instance to the service owner)
 * Utilizes events emitted from Agent instance to maintain a local cache of known Job instances associated with this service and their states
+
+#### Dapp ([code](https://github.com/singnet/alpha-dapp))
+* Provides a user interface for exploring the list of named services in the registry
+* Enables interaction with the example service using MetaMask and the known API schema of the example service
 
 #### Service ([example code](https://github.com/singnet/alpha-service-example))
 * Services consumer's requests passed through by the daemon
