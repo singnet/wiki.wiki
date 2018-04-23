@@ -1,7 +1,7 @@
 # Quick Start
 ## Alpha
 ### Components
-#### Blockchain
+#### Contracts
 ##### AgentFactory
 ##### Agent
 ##### Registry
