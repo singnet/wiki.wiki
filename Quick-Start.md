@@ -28,6 +28,8 @@
 #### Contracts
 The following contracts (in combination with the SingularityNET ERC-20 token) comprise the on-chain components of the alpha SingularityNET implementation.
 
+![Contracts1](https://github.com/singnet/wiki/blob/master/img/contracts1.png)
+
 ##### AgentFactory
 * [Code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/AgentFactory.sol)
 * Network singleton (one instance per network)
