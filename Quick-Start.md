@@ -4,14 +4,15 @@
 
 - [Alpha](#alpha)
   * [Component Overview](#component-overview)
-    + [Contracts](#contracts)
+    + [On-Chain (Contracts)](#on-chain-contracts)
       - [AgentFactory](#agentfactory)
       - [Agent](#agent)
       - [Registry](#registry)
       - [Job](#job)
-    + [Daemon](#daemon)
-    + [Dapp](#dapp)
-    + [Service](#service)
+    + [Off-Chain](#off-chain)
+      - [Daemon](#daemon)
+      - [Dapp](#dapp)
+      - [Service](#service)
   * [Workflows](#workflows)
     + [Service Owner Workflows](#service-owner-workflows)
       - [Running the Example Service and Daemon](#running-the-example-service-and-daemon)
@@ -25,7 +26,7 @@
 
 ### Component Overview
 
-#### Contracts
+#### On-Chain (Contracts)
 The following contracts (in combination with the SingularityNET ERC-20 token) comprise the on-chain components of the alpha SingularityNET implementation.
 
 ![Contracts1](https://github.com/singnet/wiki/blob/master/img/contracts1.png)
@@ -62,7 +63,12 @@ The following contracts (in combination with the SingularityNET ERC-20 token) co
 * Authority on the price for the given service invocation
 * Consumer's primary callee for blockchain interactions and transactions (e.g. fundJob)
 
-#### Daemon
+#### Off-Chain
+The following components provide the off-chain functionality of the alpha SingularityNET implementation.
+
+![Structure1](https://github.com/singnet/wiki/blob/master/img/structure1.png)
+
+##### Daemon
 * [Code](https://github.com/singnet/alpha-daemon)
 * Associated with a given Agent instance on the network and a given wallet to use for transacting on the blockchain
 * Acts as liaison between consumer and service
@@ -70,12 +76,12 @@ The following contracts (in combination with the SingularityNET ERC-20 token) co
 * Completes each service invocation on-chain after returning service's response (updating Job instance state to COMPLETED and transferring AGI from the Job instance to the service owner)
 * Utilizes events emitted from Agent instance to maintain a local cache of known Job instances associated with this service and their states
 
-#### Dapp
+##### Dapp
 * [Code](https://github.com/singnet/alpha-dapp)
 * Provides a user interface for exploring the list of named services in the registry
 * Enables interaction with the example service using MetaMask and the known API schema of the example service
 
-#### Service
+##### Service
 * [Example code](https://github.com/singnet/alpha-service-example)
 * Services consumer's requests passed through by the daemon
 * Need not be aware of the blockchain for any reason
