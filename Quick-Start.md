@@ -49,3 +49,46 @@ The following contracts (in combination with the SingularityNET ERC-20 token) co
 #### Service ([example code](https://github.com/singnet/alpha-service-example))
 * Services consumer's requests passed through by the daemon
 * Need not be aware of the blockchain for any reason
+
+### Workflows
+Some of the following workflows are currently a little clumsy; we are working on a set of tools that will make these processes easier.
+
+#### Service Owner Workflows
+The following illustrate the steps necessary to accomplish some common tasks as a service owner.
+
+##### Running the Example Service
+
+##### Running the Daemon
+
+##### Running Your Own Service
+
+##### Creating an Agent
+Creating an agent requires issuing a transaction against the AgentFactory instance on the network. We aim to make this process more convenient in the future through a CLI.
+1. Navigate to [MyEtherWallet](https://www.myetherwallet.com/) in your browser
+2. Select the desired network using the dropdown menu at the top right of the page
+3. Click the "Contracts" tab in the navigation banner near the top of the page
+4. Copy the AgentFactory instance address for the desired network from the singnet/alpha-blockchain [README](https://github.com/singnet/alpha-blockchain#deployed-contracts) and paste it into the "Contract Address" field of MyEtherWallet form
+5. Copy the AgentFactory ABI from [this](https://github.com/singnet/alpha-blockchain/blob/master/build/contracts/AgentFactory.json) JSON file and paste it into the "ABI / JSON Interface" field of the MyEtherWallet form
+6. Click the "Access" button
+7. Select "createAgent" from the "Read / Write Contract" dropdown
+8. Enter a desired price in AGI for utilizing your service. Note that a provided integer x is interpreted as x * 10^(-8) AGI
+9. Enter the endpoint on which your daemon is listening for requests (e.g. "http://127.0.0.1:5000"; note that the protocol and port are required)
+10. Select the desired method for accessing your wallet
+11. Click the "WRITE" button
+12. Click through the dialogues to confirm, sign, and submit your transaction, and then click your transaction hash to view your pending transaction
+13. Once your transaction is mined, the page should look like [this](https://kovan.etherscan.io/tx/0xfcdc0c22c7f1044a02231d758966a3f74f0edfea2d356d0ea33efc51c740ccd7); the "Internal Transactions" tab contains a create_0 row whose "To" column is the address of your new Agent instance
+
+##### Registering an Agent
+Registering an agent requires issuing a transaction against the Registry instance on the network. We aim to make this process more convenient in the future through a CLI.
+1. Navigate to [MyEtherWallet](https://www.myetherwallet.com/) in your browser
+2. Select the desired network using the dropdown menu at the top right of the page
+3. Click the "Contracts" tab in the navigation banner near the top of the page
+4. Copy the Registry instance address for the desired network from the singnet/alpha-blockchain [README](https://github.com/singnet/alpha-blockchain#deployed-contracts) and paste it into the "Contract Address" field of MyEtherWallet form
+5. Copy the Registry ABI from [this](https://github.com/singnet/alpha-blockchain/blob/master/build/contracts/Registry.json) JSON file and paste it into the "ABI / JSON Interface" field of the MyEtherWallet form
+6. Click the "Access" button
+7. Select "createRecord" from the "Read / Write Contract" dropdown
+8. Enter a desired name for your service; note that this name must be globally unique
+9. Enter the address for your Agent instance
+10. Select the desired method for accessing your wallet
+11. Click the "WRITE" button
+12. Click through the dialogues to confirm, sign, and submit your transaction, and then click your transaction hash to view your pending transaction
