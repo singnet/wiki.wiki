@@ -105,11 +105,11 @@ See [these](https://github.com/singnet/alpha-service-example#running) instructio
 The daemon is currently implemented such that it will work as intended for any service that exposes JSON-RPC over an http endpoint. You could either implement this in your desired language of choice or use the example service as a template for making a python service. Note that the dapp is currently only able to interact with the API schema exposed by the example service (this will change in the future).
 
 ##### Creating an Agent
-Creating an agent requires issuing a transaction against the AgentFactory instance on the network. We aim to make this process more convenient in the future through a CLI.
+Creating an agent requires issuing a transaction against the AgentFactory instance on the network. We aim to make this process more convenient in the future through use of a CLI.
 1. Navigate to [MyEtherWallet](https://www.myetherwallet.com/) in your browser
-2. Select the desired network using the dropdown menu at the top right of the page
+2. Select the Kovan network using the dropdown menu at the top right of the page
 3. Click the "Contracts" tab in the navigation banner near the top of the page
-4. Copy the AgentFactory instance address for the desired network from the singnet/alpha-blockchain [README](https://github.com/singnet/alpha-blockchain#deployed-contracts) and paste it into the "Contract Address" field of MyEtherWallet form
+4. Copy the AgentFactory instance address for the Kovan network from the singnet/alpha-blockchain [README](https://github.com/singnet/alpha-blockchain#deployed-contracts) and paste it into the "Contract Address" field of MyEtherWallet form
 5. Copy the AgentFactory ABI from [this](https://github.com/singnet/alpha-blockchain/blob/master/build/contracts/AgentFactory.json) JSON file and paste it into the "ABI / JSON Interface" field of the MyEtherWallet form
 6. Click the "Access" button
 7. Select "createAgent" from the "Read / Write Contract" dropdown
@@ -121,11 +121,11 @@ Creating an agent requires issuing a transaction against the AgentFactory instan
 13. Once your transaction is mined, the page should look like [this](https://kovan.etherscan.io/tx/0xfcdc0c22c7f1044a02231d758966a3f74f0edfea2d356d0ea33efc51c740ccd7); the "Internal Transactions" tab contains a create_0 row whose "To" column is the address of your new Agent instance
 
 ##### Registering an Agent
-Registering an agent requires issuing a transaction against the Registry instance on the network. We aim to make this process more convenient in the future through a CLI.
+Registering an agent requires issuing a transaction against the Registry instance on the network. We aim to make this process more convenient in the future through use of a CLI.
 1. Navigate to [MyEtherWallet](https://www.myetherwallet.com/) in your browser
-2. Select the desired network using the dropdown menu at the top right of the page
+2. Select the Kovan network using the dropdown menu at the top right of the page
 3. Click the "Contracts" tab in the navigation banner near the top of the page
-4. Copy the Registry instance address for the desired network from the singnet/alpha-blockchain [README](https://github.com/singnet/alpha-blockchain#deployed-contracts) and paste it into the "Contract Address" field of MyEtherWallet form
+4. Copy the Registry instance address for the Kovan network from the singnet/alpha-blockchain [README](https://github.com/singnet/alpha-blockchain#deployed-contracts) and paste it into the "Contract Address" field of MyEtherWallet form
 5. Copy the Registry ABI from [this](https://github.com/singnet/alpha-blockchain/blob/master/build/contracts/Registry.json) JSON file and paste it into the "ABI / JSON Interface" field of the MyEtherWallet form
 6. Click the "Access" button
 7. Select "createRecord" from the "Read / Write Contract" dropdown
@@ -145,7 +145,7 @@ The easiest way to browse the agents in the registry is by using the dapp.
 
 ##### Calling an Agent Using the Dapp
 The dapp can currently only interact with services that expect the same API schema as the example service. Until we develop a mechanism through which service owners can declare their API's schema (currently in progress), this renders the dapp largely useless for other services. To call the example service (or a service that expects the same API schema), the following steps apply.
-1. Get ether and AGI on the desired network ([here](https://github.com/kovan-testnet/faucet) and [here](https://faucet.singularitynet.io/) for Kovan)
+1. Get [Ether](https://github.com/kovan-testnet/faucet) and [AGI](https://faucet.singularitynet.io/) on the Kovan network
 2. Navigate to the [SingularityNET alpha](http://alpha.singularitynet.io) dapp
 3. Click the "Create Job" button to the right of the "Alpha TensorFlow Agent"
 4. Click the "Create Job Contract" button at the bottom of the "Job" pane
@@ -160,7 +160,18 @@ The dapp can currently only interact with services that expect the same API sche
 13. View the predictions and confidences for the image classification in the "Job" pane
 
 ##### Creating a Job
-Coming soon
+Creating a job requires issuing a transaction against the associated Agent instance on the network. We aim to make this process more convenient in the future through use of a CLI.
+1. Navigate to [MyEtherWallet](https://www.myetherwallet.com/) in your browser
+2. Select the Kovan network using the dropdown menu at the top right of the page
+3. Click the "Contracts" tab in the navigation banner near the top of the page
+4. Copy the Agent instance address for the desired service from the [SingularityNET alpha](http://alpha.singularitynet.io) dapp and paste it into the "Contract Address" field of MyEtherWallet form
+5. Copy the Agent ABI from [this](https://github.com/singnet/alpha-blockchain/blob/master/build/contracts/Agent.json) JSON file and paste it into the "ABI / JSON Interface" field of the MyEtherWallet form
+6. Click the "Access" button
+7. Select "createJob" from the "Read / Write Contract" dropdown
+8. Select the desired method for accessing your wallet
+9. Click the "WRITE" button
+10. Click through the dialogues to confirm, sign, and submit your transaction, and then click your transaction hash to view your pending transaction
+11. Once your transaction is mined, the page should look like [this](https://kovan.etherscan.io/tx/0xfcdc0c22c7f1044a02231d758966a3f74f0edfea2d356d0ea33efc51c740ccd7); the "Internal Transactions" tab contains a create_0 row whose "To" column is the address of your new Job instance
 
 ##### Funding a Job
 Coming soon
