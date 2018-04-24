@@ -87,7 +87,7 @@ The following components provide the off-chain functionality of the alpha Singul
 * Need not be aware of the blockchain for any reason
 
 ### Workflows
-Some of the following workflows are currently a little clumsy; we are working on a set of tools that will make these processes easier.
+Some of the following workflows are currently a little clumsy; we are working on a set of tools that will make these processes easier. For a detailed sequence diagram of these workflows, see [this](https://github.com/singnet/wiki/blob/master/img/sequence1.png).
 
 #### Service Owner Workflows
 The following illustrate the steps necessary to accomplish some common tasks as a service owner.
