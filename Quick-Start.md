@@ -14,11 +14,17 @@
       - [Dapp](#dapp)
       - [Service](#service)
   * [Workflows](#workflows)
-    + [Service Owner Workflows](#service-owner-workflows)
+    + [(Service) Owner](#service-owner)
       - [Running the Example Service and Daemon](#running-the-example-service-and-daemon)
       - [Running Your Own Service](#running-your-own-service)
       - [Creating an Agent](#creating-an-agent)
       - [Registering an Agent](#registering-an-agent)
+    + [Consumer](#consumer)
+      - [Browsing Agents in the Registry](#browsing-agents-in-the-registry)
+      - [Calling an Agent Using the Dapp](#calling-an-agent-using-the-dapp)
+      - [Creating a Job](#creating-a-job)
+      - [Funding a Job](#funding-a-job)
+      - [Invoking a Service](#invoking-a-service)
 
 <!-- tocstop -->
 
@@ -89,8 +95,8 @@ The following components provide the off-chain functionality of the alpha Singul
 ### Workflows
 Some of the following workflows are currently a little clumsy; we are working on a set of tools that will make these processes easier. For a detailed sequence diagram of these workflows, see [this](https://github.com/singnet/wiki/blob/master/img/sequence1.png).
 
-#### Service Owner Workflows
-The following illustrate the steps necessary to accomplish some common tasks as a service owner.
+#### (Service) Owner
+The following illustrate the steps necessary to accomplish some common tasks as an owner of a SingularityNET alpha service.
 
 ##### Running the Example Service and Daemon
 See [these](https://github.com/singnet/alpha-service-example#running) instructions
@@ -128,3 +134,36 @@ Registering an agent requires issuing a transaction against the Registry instanc
 10. Select the desired method for accessing your wallet
 11. Click the "WRITE" button
 12. Click through the dialogues to confirm, sign, and submit your transaction, and then click your transaction hash to view your pending transaction
+
+#### Consumer
+The following illustrate the steps necessary to accomplish some common tasks as a consumer of a SingularityNET alpha service.
+
+##### Browsing Agents in the Registry
+The easiest way to browse the agents in the registry is by using the dapp.
+1. Navigate to the [SingularityNET alpha](http://alpha.singularitynet.io) dapp
+2. Browse through the list of registered agents
+
+##### Calling an Agent Using the Dapp
+The dapp can currently only interact with services that expect the same API schema as the example service. Until we develop a mechanism through which service owners can declare their API's schema (currently in progress), this renders the dapp largely useless for other services. To call the example service (or a service that expects the same API schema), the following steps apply.
+1. Get ether and AGI on the desired network ([here](https://github.com/kovan-testnet/faucet) and [here](https://faucet.singularitynet.io/) for Kovan)
+2. Navigate to the [SingularityNET alpha](http://alpha.singularitynet.io) dapp
+3. Click the "Create Job" button to the right of the "Alpha TensorFlow Agent"
+4. Click the "Create Job Contract" button at the bottom of the "Job" pane
+5. Unlock MetaMask and click the "SUBMIT" button in the "CONFIRM TRANSACTION" dialogue
+6. Click the "Approve AGI Transfer" button at the bottom of the "Job" pane
+7. Click the "SUBMIT" button in the "CONFIRM TRANSACTION" dialogue
+8. Click the "Fund Job Contract" button at the bottom of the "Job" pane
+9. Click the "SUBMIT" button in the "CONFIRM TRANSACTION" dialogue
+10. Use the file uploader to upload an image of your choice
+11. Click the "Call Agent API" button at the bottom of the "Job" pane
+12. Click the "Sign" button in the "CONFIRM TRANSACTION" dialogue
+13. View the predictions and confidences for the image classification in the "Job" pane
+
+##### Creating a Job
+Coming soon
+
+##### Funding a Job
+Coming soon
+
+##### Invoking a Service
+Coming soon
