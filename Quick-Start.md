@@ -14,8 +14,7 @@
     + [Service](#service)
   * [Workflows](#workflows)
     + [Service Owner Workflows](#service-owner-workflows)
-      - [Running the Example Service](#running-the-example-service)
-      - [Running the Daemon](#running-the-daemon)
+      - [Running the Example Service and Daemon](#running-the-example-service-and-daemon)
       - [Running Your Own Service](#running-your-own-service)
       - [Creating an Agent](#creating-an-agent)
       - [Registering an Agent](#registering-an-agent)
@@ -85,11 +84,11 @@ Some of the following workflows are currently a little clumsy; we are working on
 #### Service Owner Workflows
 The following illustrate the steps necessary to accomplish some common tasks as a service owner.
 
-##### Running the Example Service
-
-##### Running the Daemon
+##### Running the Example Service and Daemon
+See [these](https://github.com/singnet/alpha-service-example#running) instructions
 
 ##### Running Your Own Service
+The daemon is currently implemented such that it will work as intended for any service that exposes JSON-RPC over an http endpoint. You could either implement this in your desired language of choice or use the example service as a template for making a python service. Note that the dapp is currently only able to interact with the API schema exposed by the example service (this will change in the future).
 
 ##### Creating an Agent
 Creating an agent requires issuing a transaction against the AgentFactory instance on the network. We aim to make this process more convenient in the future through a CLI.
