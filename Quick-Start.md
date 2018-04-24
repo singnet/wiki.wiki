@@ -1,5 +1,27 @@
 # Quick Start
 
+<!-- toc -->
+
+- [Alpha](#alpha)
+  * [Component Overview](#component-overview)
+    + [Contracts](#contracts)
+      - [AgentFactory ([code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/AgentFactory.sol))](#agentfactory-codehttpsgithubcomsingnetalpha-blockchainblobmastercontractsagentfactorysol)
+      - [Agent ([code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/Agent.sol))](#agent-codehttpsgithubcomsingnetalpha-blockchainblobmastercontractsagentsol)
+      - [Registry ([code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/Registry.sol))](#registry-codehttpsgithubcomsingnetalpha-blockchainblobmastercontractsregistrysol)
+      - [Job ([code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/Job.sol))](#job-codehttpsgithubcomsingnetalpha-blockchainblobmastercontractsjobsol)
+    + [Daemon ([code](https://github.com/singnet/alpha-daemon))](#daemon-codehttpsgithubcomsingnetalpha-daemon)
+    + [Dapp ([code](https://github.com/singnet/alpha-dapp))](#dapp-codehttpsgithubcomsingnetalpha-dapp)
+    + [Service ([example code](https://github.com/singnet/alpha-service-example))](#service-example-codehttpsgithubcomsingnetalpha-service-example)
+  * [Workflows](#workflows)
+    + [Service Owner Workflows](#service-owner-workflows)
+      - [Running the Example Service](#running-the-example-service)
+      - [Running the Daemon](#running-the-daemon)
+      - [Running Your Own Service](#running-your-own-service)
+      - [Creating an Agent](#creating-an-agent)
+      - [Registering an Agent](#registering-an-agent)
+
+<!-- tocstop -->
+
 ## Alpha
 
 ### Component Overview
