@@ -138,6 +138,8 @@ Registering an agent requires issuing a transaction against the Registry instanc
 #### Consumer
 The following illustrate the steps necessary to accomplish some common tasks as a consumer of a SingularityNET alpha service.
 
+![Structure2](https://github.com/singnet/wiki/blob/master/img/structure2.png)
+
 ##### Browsing Agents in the Registry
 The easiest way to browse the agents in the registry is by using the dapp.
 1. Navigate to the SingularityNET alpha [dapp](http://alpha.singularitynet.io)
