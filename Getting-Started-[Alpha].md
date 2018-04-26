@@ -1,109 +1,19 @@
-# Quick Start
-
-<!-- toc -->
-
-- [Alpha](#alpha)
-  * [Component Overview](#component-overview)
-    + [On-Chain (Contracts)](#on-chain-contracts)
-      - [AgentFactory](#agentfactory)
-      - [Agent](#agent)
-      - [Registry](#registry)
-      - [Job](#job)
-    + [Off-Chain](#off-chain)
-      - [Daemon](#daemon)
-      - [Dapp](#dapp)
-      - [Service](#service)
-  * [Workflows](#workflows)
-    + [(Service) Owner](#service-owner)
-      - [Running the Example Service and Daemon](#running-the-example-service-and-daemon)
-      - [Running Your Own Service](#running-your-own-service)
-      - [Creating an Agent](#creating-an-agent)
-      - [Registering an Agent](#registering-an-agent)
-    + [Consumer](#consumer)
-      - [Browsing Agents in the Registry](#browsing-agents-in-the-registry)
-      - [Calling a Service Using the Dapp](#calling-a-service-using-the-dapp)
-      - [Calling a Service Using the SDK](#calling-a-service-using-the-sdk)
-
-<!-- tocstop -->
-
-## Alpha
-
-### Component Overview
-
-#### On-Chain (Contracts)
-The following contracts (in combination with the SingularityNET ERC-20 token) comprise the on-chain components of the alpha SingularityNET implementation.
-
-![Contracts1](https://github.com/singnet/wiki/blob/master/img/contracts1.png)
-
-##### AgentFactory
-* [Code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/AgentFactory.sol)
-* Network singleton (one instance per network)
-* Creates all Agent instances on the network
-* Maintains a list of all Agent instances that have been created
-
-##### Agent
-* [Code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/Agent.sol)
-* Service singleton (one instance per service)
-* Creates all Job instances associated with a given service on the network
-* Authority on the current price of each service invocation
-* Authority on the current endpoint for the service
-* Maintains an index of all Job instances that have been created for the given service
-* Exposes events that are utilized by the daemon to track Job state
-* Daemon's primary callee for blockchain interactions and transactions (e.g. validateJobInvocation, completeJob)
-
-##### Registry
-* [Code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/Registry.sol)
-* Network singleton
-* Maintains a mapping from name to Agent instance addresses
-* Name records are claimed on a first-come-first-serve basis
-* Name records can be updated or permanently deprecated by owner
-* Exposes listRecords function that is utilized by the dapp to display and interact with named services
-* Not strictly required; a consumer can interact with a service using a known Agent instance address
-
-##### Job
-* [Code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/Job.sol)
-* One instance per service invocation
-* Acts as escrow for payment for the given service invocation
-* Authority on the price for the given service invocation
-* Consumer's primary callee for blockchain interactions and transactions (e.g. fundJob)
-
-#### Off-Chain
-The following components provide the off-chain functionality of the alpha SingularityNET implementation.
-
-![Structure1](https://github.com/singnet/wiki/blob/master/img/structure1.png)
-
-##### Daemon
-* [Code](https://github.com/singnet/alpha-daemon)
-* Associated with a given Agent instance on the network and a given wallet to use for transacting on the blockchain
-* Acts as liaison between consumer and service
-* Passes requests through to service if they are accompanied by a valid Job instance address and consumer signature (valid meaning the Job instance is in the FUNDED state and the signature validates against the Job instance address)
-* Completes each service invocation on-chain after returning service's response (updating Job instance state to COMPLETED and transferring AGI from the Job instance to the service owner)
-* Utilizes events emitted from Agent instance to maintain a local cache of known Job instances associated with this service and their states
-
-##### Dapp
-* [Code](https://github.com/singnet/alpha-dapp)
-* Provides a user interface for exploring the list of named services in the registry
-* Enables interaction with the example service using MetaMask and the known API schema of the example service
-
-##### Service
-* [Example code](https://github.com/singnet/alpha-service-example)
-* Services consumer's requests passed through by the daemon
-* Need not be aware of the blockchain for any reason
-
-### Workflows
 Some of the following workflows are currently a little clumsy; we are working on a set of tools that will make these processes easier. For a detailed sequence diagram of these workflows, see [this](https://github.com/singnet/wiki/blob/master/img/sequence1.png).
 
-#### (Service) Owner
-The following illustrate the steps necessary to accomplish some common tasks as an owner of a SingularityNET alpha service.
+## AI Service Owner/Creator
+The following illustrates the steps necessary to accomplish some common tasks as an owner of a SingularityNET Alpha service
+including how to create an Agent for your service and publish it onto the network.
 
-##### Running the Example Service and Daemon
+### Running the Example Service and Daemon
 See [these](https://github.com/singnet/alpha-service-example#running) instructions
 
-##### Running Your Own Service
-The daemon is currently implemented such that it will work as intended for any service that exposes JSON-RPC over an http endpoint. You could either implement this in your desired language of choice or use the example service as a template for making a python service. Note that the dapp is currently only able to interact with the API schema exposed by the example service (this will change in the future).
+### Running Your Own Service
+The Daemon is currently implemented such that it will work as intended for any service that exposes JSON-RPC over an HTTP endpoint. 
+You could either implement a Service in the language of choice or use our example as a template for creating a Python-based service.
 
-##### Creating an Agent
-Creating an agent requires issuing a transaction against the AgentFactory instance on the network. We aim to make this process more convenient in the future through use of a CLI.
+#### Creating an Agent
+Creating an agent requires issuing a transaction against the AgentFactory instance on the network. We aim to make this 
+process more convenient in the future through the use of a CLI.
 1. Navigate to [MyEtherWallet](https://www.myetherwallet.com/) in your browser
 2. Select the Kovan network using the dropdown menu at the top right of the page
 3. Click the "Contracts" tab in the navigation banner near the top of the page
@@ -118,8 +28,9 @@ Creating an agent requires issuing a transaction against the AgentFactory instan
 12. Click through the dialogues to confirm, sign, and submit your transaction, and then click your transaction hash to view your pending transaction
 13. Once your transaction is mined, the page should look like [this](https://kovan.etherscan.io/tx/0xfcdc0c22c7f1044a02231d758966a3f74f0edfea2d356d0ea33efc51c740ccd7); the "Internal Transactions" tab contains a create_0 row whose "To" column is the address of your new Agent instance
 
-##### Registering an Agent
-Registering an agent requires issuing a transaction against the Registry instance on the network. We aim to make this process more convenient in the future through use of a CLI.
+#### Registering an Agent
+Registering an agent requires issuing a transaction against the Registry instance on the network. We aim to make this process 
+more convenient in the future through the use of a CLI.
 1. Navigate to [MyEtherWallet](https://www.myetherwallet.com/) in your browser
 2. Select the Kovan network using the dropdown menu at the top right of the page
 3. Click the "Contracts" tab in the navigation banner near the top of the page
@@ -133,18 +44,20 @@ Registering an agent requires issuing a transaction against the Registry instanc
 11. Click the "WRITE" button
 12. Click through the dialogues to confirm, sign, and submit your transaction, and then click your transaction hash to view your pending transaction
 
-#### Consumer
-The following illustrate the steps necessary to accomplish some common tasks as a consumer of SingularityNET services.
+## Consumer
+The following illustrates the steps necessary to accomplish some common tasks as a consumer of SingularityNET services.
 
 ![Structure2](https://github.com/singnet/wiki/blob/master/img/structure2.png)
 
-##### Browsing Agents in the Registry
-The easiest way to browse the agents in the registry is by using the dapp.
-1. Navigate to the SingularityNET alpha [dapp](http://alpha.singularitynet.io)
-2. Browse through the list of registered agents
+### Browsing Agents in the Registry
+The easiest way to browse the Agents in the Registry is by using the Alpha DApp.
+1. Navigate to the SingularityNET Alpha [dapp](http://alpha.singularitynet.io)
+2. Browse through the list of registered Agents
 
-##### Calling a Service Using the Dapp
-The dapp can currently only interact with services that expect the same API schema as the example service. Until we develop a mechanism through which service owners can declare their API's schema (currently in progress), this renders the dapp largely useless for other services. To call the example service (or a service that expects the same API schema), the following steps apply.
+### Calling a Service Using the Dapp
+The DApp can currently only interact with services that match the API of the example service. This will change in the
+future as we support a generic mechanism to declaratively describe a service's API. In the interim, steps [10, 13] are 
+specific to the example service's input and output format.
 1. Get [Ether](https://github.com/kovan-testnet/faucet) and [AGI](https://faucet.singularitynet.io/) on the Kovan network
 2. Navigate to the SingularityNET alpha [dapp](http://alpha.singularitynet.io)
 3. Click the "Create Job" button to the right of the "Alpha TensorFlow Agent"
@@ -159,5 +72,5 @@ The dapp can currently only interact with services that expect the same API sche
 12. Click the "Sign" button in the "CONFIRM TRANSACTION" dialogue
 13. View the predictions and confidences for the image classification in the "Job" pane
 
-##### Calling a Service Using the SDK
+### Calling a Service Using the SDK
 Coming soon.
