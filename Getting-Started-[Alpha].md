@@ -47,8 +47,6 @@ more convenient in the future through the use of a CLI.
 ## Consumer
 The following illustrates the steps necessary to accomplish some common tasks as a consumer of SingularityNET services.
 
-![Structure2](https://github.com/singnet/wiki/blob/master/img/structure2.png)
-
 ### Browsing Agents in the Registry
 The easiest way to browse the Agents in the Registry is by using the Alpha DApp.
 1. Navigate to the SingularityNET Alpha [dapp](http://alpha.singularitynet.io)
