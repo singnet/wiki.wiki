@@ -4,14 +4,27 @@ Some of the following workflows are currently a little clumsy; we are working on
 The following illustrates the steps necessary to accomplish some common tasks as an owner of a SingularityNET Alpha service
 including how to create an Agent for your service and publish it onto the network.
 
-### Running the Example Service and Daemon
-See [these](https://github.com/singnet/alpha-service-example#running) instructions
+While [creating an agent](#creating-an-agent) and providing a wallet for the Daemon to use to transact on the blockchain (by providing either a private key or an hdwallet mnemonic and index) are required to enable the full functionality of the SingularityNET Alpha, the Daemon can be run with a configuration that disables the blockchain. This may be ideal in situations where a developer wants to test the passthrough functionality of the Daemon without bootstrapping the blockchain aspects.
 
-### Running Your Own Service
+[Registering an agent](#registering-an-agent) is required to expose a given service on the Dapp, but is not otherwise required to run a fully-functional service on the SingularityNET Alpha.
+
+### Running the Example Service and Daemon
+See [these](https://github.com/singnet/alpha-service-example#with-singularitynet-daemon) instructions
+
+### Running the Daemon with Your Own Service
 The Daemon is currently implemented such that it will work as intended for any service that exposes JSON-RPC over an HTTP endpoint. 
 You could either implement a Service in the language of choice or use our example as a template for creating a Python-based service.
 
-#### Creating an Agent
+Given a service running locally and listening for JSON-RPC on HTTP port 5001, follow these steps to get the daemon up and running with your service
+
+1. (Prerequisite) Install [python 3.6.5+](https://www.python.org/downloads/)
+2. Install snetd-alpha by running `pip3 install snetd-alpha` in your terminal
+3. Create a daemon configuration file as described [here](https://github.com/singnet/alpha-service-example#singularitynet-daemon-configuration)
+  - `PASSTHROUGH_ENDPOINT` should be set to `"http://127.0.0.1:5001"` and `PASSTHROUGH_ENABLED` should be set to `true` given the above assumption
+  - `BLOCKCHAIN_ENABLED` should only be set to `true` if you plan on [creating an agent](#creating-an-agent) on the blockchain and providing the daemon with a wallet that it can use to transact on the blockchain by setting a valid `PRIVATE_KEY` or `HDWALLET_MNEMONIC` and `HDWALLET_INDEX`
+4. Run `snetd --config-path <config_path>` where `<config_path>` is the path to your daemon configuration file
+
+### Creating an Agent
 Creating an agent requires issuing a transaction against the AgentFactory instance on the network. We aim to make this 
 process more convenient in the future through the use of a CLI.
 1. Navigate to [MyEtherWallet](https://www.myetherwallet.com/) in your browser
@@ -28,7 +41,7 @@ process more convenient in the future through the use of a CLI.
 12. Click through the dialogues to confirm, sign, and submit your transaction, and then click your transaction hash to view your pending transaction
 13. Once your transaction is mined, the page should look like [this](https://kovan.etherscan.io/tx/0xfcdc0c22c7f1044a02231d758966a3f74f0edfea2d356d0ea33efc51c740ccd7); the "Internal Transactions" tab contains a create_0 row whose "To" column is the address of your new Agent instance
 
-#### Registering an Agent
+### Registering an Agent
 Registering an agent requires issuing a transaction against the Registry instance on the network. We aim to make this process 
 more convenient in the future through the use of a CLI.
 1. Navigate to [MyEtherWallet](https://www.myetherwallet.com/) in your browser
