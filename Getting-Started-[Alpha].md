@@ -13,15 +13,15 @@ See [these](https://github.com/singnet/alpha-service-example#with-singularitynet
 
 ### Running the Daemon with Your Own Service
 The Daemon is currently implemented such that it will work as intended for any service that exposes JSON-RPC over an HTTP endpoint. 
-You could either implement a Service in the language of choice or use our example as a template for creating a Python-based service.
+A developer can implement a service in the language of choice or use our example as a template for creating a Python-based service.
 
-Given a service running locally and listening for JSON-RPC on HTTP port 5001, follow these steps to get the daemon up and running with your service
+Given a service running locally and listening for JSON-RPC on HTTP port 5001, follow these steps to run the Daemon with your service
 
 1. (Prerequisite) Install [python 3.6.5+](https://www.python.org/downloads/)
 2. Install snetd-alpha by running `pip3 install snetd-alpha` in your terminal
 3. Create a daemon configuration file as described [here](https://github.com/singnet/alpha-service-example#singularitynet-daemon-configuration)
   - `PASSTHROUGH_ENDPOINT` should be set to `"http://127.0.0.1:5001"` and `PASSTHROUGH_ENABLED` should be set to `true` given the above assumption
-  - `BLOCKCHAIN_ENABLED` should only be set to `true` if you plan on [creating an agent](#creating-an-agent) on the blockchain and providing the daemon with a wallet that it can use to transact on the blockchain by setting a valid `PRIVATE_KEY` or `HDWALLET_MNEMONIC` and `HDWALLET_INDEX`
+  - `BLOCKCHAIN_ENABLED` should only be set to `true` if you plan on [creating an agent](#creating-an-agent) on the blockchain and providing the Daemon with a wallet that it can use to transact on the blockchain by setting a valid `PRIVATE_KEY` or `HDWALLET_MNEMONIC` and `HDWALLET_INDEX`
 4. Run `snetd --config-path <config_path>` where `<config_path>` is the path to your daemon configuration file
 
 ### Creating an Agent
