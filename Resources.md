@@ -15,8 +15,8 @@
 * DApp: http://alpha.singularitynet.io
 
 
-* Kovan Registry Address: [](https://kovan.etherscan.io/address/0x6846ed8ad12d7d4b4bc8319994bbc153d1434783)
-* Kovan Agent Factory Address: [](https://kovan.etherscan.io/address/0x17c9c45ef8017862cd1628cd39f8ba1a9bc193ae)
+* Kovan Registry Address: [0x440cf8424fcd7fc2d2ff3a5668c919e93a3d2aab](https://kovan.etherscan.io/address/0x440cf8424fcd7fc2d2ff3a5668c919e93a3d2aab)
+* Kovan Agent Factory Address: [0x1faa8ec70afe4f5ce904da935a6ddf5f3482eedb](https://kovan.etherscan.io/address/0x1faa8ec70afe4f5ce904da935a6ddf5f3482eedb)
 
 ## Community
 
