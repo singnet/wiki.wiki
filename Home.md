@@ -1,4 +1,4 @@
-*** SingularityNET is still in *Alpha* and under active development. Information is
+*** SingularityNET is still under active development. Information is
 rapidly evolving and will continue to change until we release our Beta platform later this year. ***
 
 # Welcome to the SingularityNET Wiki
@@ -46,12 +46,12 @@ and inetracting with them through a web-UI.
 ## Current state of development ##
 
 SingularityNET raised funds to build out our platform during our Token Generation Event (TGE) in
-December 2017. Since then we've been rapidly working to build upon our Alpha platform and 
+December 2017. Since then we've been rapidly working to build upon our platform and 
 finalize designs for our production platform which will go into Beta later in 2018.
 
-Active development on our Alpha is still continuing as we add additional capabilities to enable
+Active development on our platform is still continuing as we add additional capabilities to enable
 AI developers to begin launching services onto the network. Our goal is to help the community
-build out a vibrant Alpha network of useful AI services.
+build out a vibrant network of useful AI services.
 
 Designs for our production platform and associated development roadmap will also be published to the
 wiki as they are finalized.
@@ -61,5 +61,5 @@ wiki as they are finalized.
 There are a number of helpful links and resources on the [Resources](https://github.com/singnet/wiki/wiki/Resources) 
 page, including information on how to acquire AGI tokens.
 
-To get started with the SingularityNET Alpha page review the [Overview](https://github.com/singnet/wiki/wiki/Overview-%5BAlpha%5D) and 
-[Getting Started](https://github.com/singnet/wiki/wiki/Getting-Started-%5BAlpha%5D) pages.
+To get started with the SingularityNET platform review the [Overview](https://github.com/singnet/wiki/wiki/Overview) and 
+[Getting Started](https://github.com/singnet/wiki/wiki/Getting-Started) pages.

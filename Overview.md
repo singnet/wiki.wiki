@@ -1,22 +1,21 @@
-The SingularityNET Alpha is an early version of the SingularityNET Platform and Network. 
-AI developers can use the platform to publish AI services onto the SingularityNET Alpha 
+The current codebase represents an early version of the SingularityNET Platform and Network. 
+AI developers can use the platform to publish AI services onto the SingularityNET 
 Network where they can be listed and discovered from a central blockchain Registry on the 
-Ethereum testnet. End users can call AI services published onto the Alpha Network by using 
-the Alpha DApp or by interacting with the blockchain to facilitate calling a service directly.
+Ethereum testnet. End users can call AI services published onto the Network by using 
+the DApp, the CLI, or by interacting with the blockchain to facilitate calling a service directly.
 
-As this is *Alpha* software, it is still undergoing regular development improvements. There will 
+As this is software under active development, it is still undergoing regular development improvements. There will 
 likely be bugs as well as future backward-incompatible changes.
 
-The Alpha also has significant limitations in its capabilities as compared to our production
+The platform currently also has significant limitations in its capabilities as compared to our production
 platform which is in development for a Beta release this year. We will continue to augment
-some of the capabilities in the Alpha but not others. Below is a short list of some of the Alpha's
+some of the capabilities in the current platform but not others. Below is a short list of some of the existing
 shortcomings.
 
 * **Simple Escrow [1]:** Each API interaction with a Service requires a separate Job. One API call == one Job.
 * **Simple Escrow [2]:** There is no way to cancel a Job or claim a refund for undelivered services.
 * **Simple Pricing [1]:** Each Agent exposes a single price. If a Service exposes multiple methods these all use the same pricing.
 * **Simple Pricing [2]:** The only implemented pricing model is per-API-call. No mechanism for per-byte or per-item exists.
-* **JSON-RPC Only:** The Alpha *Daemon* currently only supports services exposed as JSON-RPC over HTTP (This may expand but is TBD)
 * **Testnet Only:** The Alpha is only deployed on Kovan and will not be deployed onto the Ethereum mainnet (We may deploy onto other testnets)  
 
 ## Glossary
@@ -58,6 +57,7 @@ The following contracts (in combination with the SingularityNET ERC-20 token) co
 * Creates all Job instances associated with a given service on the network
 * Authority on the current price of each service invocation
 * Authority on the current endpoint for the service
+* Authority on the pointer to the current version of the service's metadata located in IPFS
 * Maintains an index of all Job instances that have been created for the given service
 * Exposes events that are utilized by the Daemon to track Job state
 * Daemon's primary callee for blockchain interactions and transactions (e.g. validateJobInvocation, completeJob)
@@ -65,10 +65,7 @@ The following contracts (in combination with the SingularityNET ERC-20 token) co
 ### Registry
 * [Code](https://github.com/singnet/alpha-blockchain/blob/master/contracts/Registry.sol)
 * Network singleton
-* Maintains a mapping from Name to Agent instance addresses
-* Name records are claimed on a first-come-first-serve basis
-* Name records can be updated or permanently deprecated by owner
-* Exposes listRecords function that is utilized by the DApp to display and interact with named services
+* TODO: Lev
 * Not strictly required; a consumer can interact with a service using a known Agent instance address
 
 ### Job
@@ -86,7 +83,7 @@ Below is a diagram of the interaction between the On-Chain components of the Alp
 The following components provide the off-chain functionality of the alpha SingularityNET implementation.
 
 ### Daemon
-* [Code](https://github.com/singnet/alpha-daemon)
+* [Code](https://github.com/singnet/snet-daemon)
 * Associated with a given Agent instance on the network and a given wallet to use for transacting on the blockchain
 * Acts as passthrough or proxy between consumer and service
 * Passes requests through to service if they are accompanied by a valid Job instance address and consumer signature (valid meaning the Job instance is in the FUNDED state and the signature validates against the Job instance address)
@@ -96,19 +93,19 @@ The following components provide the off-chain functionality of the alpha Singul
 ### DApp
 * [Code](https://github.com/singnet/alpha-dapp)
 * Provides a user interface for exploring the list of named services in the Registry
-* Enables interaction with the example service using MetaMask and the known API schema of the example service
+* Enables interaction with the services using MetaMask and service models
 
 ### Service
-* [Example code](https://github.com/singnet/alpha-service-example)
+* [Example code](https://github.com/singnet/example-service)
 * Handles consumer's requests passed through to the Service by the Daemon
 * Need not be aware of the blockchain for any reason
 
-Below is a diagram of the interaction between the Off-Chain components of the Alpha:
+Below is a diagram of the interaction between the Off-Chain components of the platform:
 
 ![Structure1](https://github.com/singnet/wiki/blob/master/img/structure1.png)
 
 ## End-to-End
 Below is a diagram that illusrates the end-to-end operation of a client interoperating with a published Service on the 
-SingularityNET Alpha Network
+SingularityNET Network
 
 ![Structure2](https://github.com/singnet/wiki/blob/master/img/structure2.png)

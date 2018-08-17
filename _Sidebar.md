@@ -1,6 +1,9 @@
 - [Home](https://github.com/singnet/wiki/wiki)
 - [Resources](https://github.com/singnet/wiki/wiki/Resources)
 
-**SNET Alpha**
-- [Overview](https://github.com/singnet/wiki/wiki/Overview-%5BAlpha%5D)
-- [Getting Started](https://github.com/singnet/wiki/wiki/Getting-Started-%5BAlpha%5D)
+**SNET Platform**
+- [Overview](https://github.com/singnet/wiki/wiki/Overview)
+- [SingularityNET Daemon](https://github.com/singnet/wiki/wiki/SingularityNET-Daemon)
+- [Registry]()
+- [Getting Started](https://github.com/singnet/wiki/wiki/Getting-Started)
+- [Platform How-Tos](https://github.com/singnet/wiki/wiki/Platform-How-Tos)
