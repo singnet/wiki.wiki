@@ -4,6 +4,6 @@
 **SNET Platform**
 - [Overview](https://github.com/singnet/wiki/wiki/Overview)
 - [SingularityNET Daemon](https://github.com/singnet/wiki/wiki/SingularityNET-Daemon)
-- [Registry]()
+- [Registry](https://github.com/singnet/wiki/wiki/SingularityNET-Registry)
 - [Getting Started](https://github.com/singnet/wiki/wiki/Getting-Started)
 - [Platform How-Tos](https://github.com/singnet/wiki/wiki/Platform-How-Tos)
