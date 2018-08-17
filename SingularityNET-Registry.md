@@ -28,3 +28,9 @@ A Type Repository is a place where a service developer can host service metadata
 
 ### Tags
 Tags are completely optional but recommended for discoverability. Services and Type Repositories can be associated with tags by using the relevant Registry methods such as `addTagToServiceRegistration`. After that, the tags are displayed and searchable on the DApp, and thanks to a reverse index built into the Registry contract itself, other smart contracts (such as SingularityNET Agents) can also search the Registry directly.
+
+## DApp Integration
+The SingularityNET DApp is essentially a rich Registry explorer. It loads the Registry and generates UI for playing with the Services and Type Repositories registered in it.
+
+## CLI Integration
+The SingularityNET CLI has all the tooling necessary to call any of the Registry methods. Please see the CLI documentation for details.
