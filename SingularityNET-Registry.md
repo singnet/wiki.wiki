@@ -13,7 +13,10 @@ The Registry stores four main pieces of data: Organizations, Services, Type Repo
 ### Organization
 An Organization is an umbrella for Services to be grouped together and is the top of the Registry's data hierarchy. Service developers can (and should) register an Organization and then put all of their Services underneath it. 
 
-Organizations have a name, an owner address, a collection of member addresses, a collection of Services, and a collection of Type Repositories. Services and Type Repositories registered under a given Organization are said to be owned by that Organization. The list of members is a primitive access management structure; members of an organization can do everything except change the organization owner and delete the organization.
+An Organization registration record has a name, an owner address, a collection of member addresses, a collection of Services, and a collection of Type Repositories. Services and Type Repositories registered under a given Organization are said to be owned by that Organization. The list of members is a primitive access management structure; members of an organization can do everything except change the organization owner and delete the organization.
 
 ### Service 
-A Service record represents a single AI service and contains the necessary information for any consumer to call that AI service. 
+A Service represents a single AI service and contains the necessary information for any consumer to call that AI service. A Service registration record contains a name, a path, an agent address, and a collection of tags. The name is an identifier for discoverability, the path is an optional identifier for organization's internal management, the agent address is the address of the deployed [Agent contract](https://github.com/singnet/platform-contracts/blob/master/contracts/Agent.sol), and the tags exist for discoverability. DApps and smart contracts can use the `listServicesForTag` view function to discover Services.
+
+The Agent contract pointed to by the agent address stores the HTTP endpoint and the metadata URI which is what a consumer needs to download the service model and call the API. 
+
