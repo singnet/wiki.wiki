@@ -80,7 +80,7 @@ Requires: [Install SingularityNET CLI](#install-singularitynet-cli)
 
 Downloading a service's model files will retrieve the `.proto` files from IPFS as referenced from the service's current metadata on the blockchain.
 
-1. Run `snet service get-model --agent-at <agent_address> <destination_directory>` where `<agent_address>` is the address for the service's Agent contract instance and `<destination_directory>` is the desired location at which to root the service's model.
+1. Run `snet client get-model --agent-at <agent_address> <destination_directory>` where `<agent_address>` is the address for the service's Agent contract instance and `<destination_directory>` is the desired location at which to root the service's model.
 
 ## Compile a Service Model
 Requires: [Download a Service Model](#download-a-service-model)
