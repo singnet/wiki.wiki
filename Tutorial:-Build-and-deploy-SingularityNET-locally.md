@@ -52,6 +52,7 @@ Go compiler expects that path to the workspace is exported as ```GOPATH``` varia
 ```
 mkdir -p singnet/src/github.com/singnet
 cd singnet
+mkdir log
 export GOPATH=`pwd`
 export SINGNET_REPOS=$GOPATH/src/github.com/singnet
 ```
@@ -76,19 +77,14 @@ Start local Ethereum network. Pass mnemonic to produce deterministic blockchain 
 
 
 ```
-./node_modules/.bin/ganache-cli --mnemonic 'gauge enact biology destroy normal tunnel slight slide wide sauce ladder produce'
+./node_modules/.bin/ganache-cli --mnemonic 'gauge enact biology destroy normal tunnel slight slide wide sauce ladder produce' >$GOPATH/log/ganache.log 2>&1 &
 ```
 
-Accounts and private keys printed by Ganache will be used in next steps. Start Truffle console.
+Accounts and private keys printed by Ganache will be used in next steps. Deploy contracts using Truffle.
 
 ```
-./node_modules/.bin/truffle console --network local
-```
-
-Deploy contracts from the Truffle console.
-
-```
-migrate # contracts addresses are printed
+./node_modules/.bin/truffle compile
+./node_modules/.bin/truffle migrate --network local 
 ```
 
 Contract addresses printed after deployment will be used in next steps. 
@@ -115,7 +111,7 @@ ipfs bootstrap rm --all
 Start IPFS daemon:
 
 ```
-ipfs daemon
+ipfs daemon >$GOPATH/log/ipfs.log 2>&1 &
 ```
 
 ### Setup ```snet``` command line interface
@@ -290,7 +286,7 @@ ln -s $SINGNET_REPOS/snet-daemon/build/snetd* ./snetd-linux-amd64
 Run example-service and snet-daemon:
 
 ```
-./scripts/run-snet-service
+./scripts/run-snet-service >$GOPATH/log/example-service.log 2>&1 &
 ```
 
 Test service directly without SingularityNET infrastructure:
