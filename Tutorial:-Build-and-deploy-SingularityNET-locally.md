@@ -45,10 +45,11 @@ sudo apt-get install python3 python3-pip
 
 ### Other
 
+- libudev
 - libusb 1.0
 
 ```
-sudo apt-get install libusb-1.0-0-dev
+sudo apt-get install libudev-dev libusb-1.0-0-dev
 ```
 
 ## Deploy local environment
