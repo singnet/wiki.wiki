@@ -43,6 +43,14 @@ Part of the code is written in Python so you need a Python interpreter and Pip a
 sudo apt-get install python3 python3-pip
 ```
 
+### Other
+
+- libusb 1.0
+
+```
+sudo apt-get install libusb-1.0-0-dev
+```
+
 ## Deploy local environment
 
 ### Setup Go building environments
