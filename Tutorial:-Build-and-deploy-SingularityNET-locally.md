@@ -247,7 +247,7 @@ Build ```snet-daemon```:
 
 ```
 ./scripts/install # install dependencies
-./scripts/build   # build project
+./scripts/build linux amd64  # build project
 ```
 
 ### Run example-service with snet-daemon 
@@ -290,7 +290,7 @@ EOF
 Make link to snet-daemon executable file:
 
 ```
-ln -s $SINGNET_REPOS/snet-daemon/build/snetd* ./snetd-linux-amd64
+ln -s $SINGNET_REPOS/snet-daemon/build/snetd-linux-amd64 ./snetd-linux-amd64
 ```
 
 Run example-service and snet-daemon:
