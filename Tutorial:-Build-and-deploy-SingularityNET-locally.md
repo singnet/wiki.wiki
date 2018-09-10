@@ -76,10 +76,11 @@ git clone https://github.com/singnet/platform-contracts
 cd platform-contracts
 ```
 
-Install dependencies using NPM:
+Install dependencies and Ganache using NPM:
 
 ```
 npm install
+npm install ganache-cli
 ```
 
 Start local Ethereum network. Pass mnemonic to produce deterministic blockchain environment: accounts, private keys and behavior.
