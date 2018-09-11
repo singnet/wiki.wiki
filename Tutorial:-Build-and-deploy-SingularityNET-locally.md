@@ -63,7 +63,8 @@ mkdir -p singnet/src/github.com/singnet
 cd singnet
 mkdir log
 export GOPATH=`pwd`
-export SINGNET_REPOS=$GOPATH/src/github.com/singnet
+export SINGNET_REPOS=${GOPATH}/src/github.com/singnet
+export PATH=${GOPATH}/bin:${PATH}
 ```
 
 ### Start local network with platform contracts
