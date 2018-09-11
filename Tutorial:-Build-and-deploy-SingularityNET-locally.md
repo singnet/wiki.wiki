@@ -113,10 +113,17 @@ export IPFS_PATH=$GOPATH/ipfs
 ipfs init
 ```
 
-Remove all default IPFS bootstrap instances from default IPFS configuration (see [IPFS private network](https://github.com/ipfs/go-ipfs/blob/master/docs/experimental-features.md#private-networks))
+Remove all default IPFS bootstrap instances from default IPFS configuration (see [IPFS private network](https://github.com/ipfs/go-ipfs/blob/master/docs/experimental-features.md#private-networks)).
 
 ```
 ipfs bootstrap rm --all
+```
+
+Change IPFS API and Gateway ports because they intersect with default ```example-service``` and snet-daemon ports.
+
+```
+ipfs config Addresses.API /ip4/127.0.0.1/tcp/5002
+ipfs config Addresses.Gateway /ip4/0.0.0.0/tcp/8081
 ```
 
 Start IPFS daemon:
@@ -167,7 +174,7 @@ Replace IPFS instance in ```snet``` configuration by local instance:
 sed -ie '/ipfs/,+2d' ~/.snet/config
 cat >> ~/.snet/config << EOF
 [ipfs]
-default_ipfs_endpoint = http://localhost:5001
+default_ipfs_endpoint = http://localhost:5002
 EOF
 ```
 
@@ -319,5 +326,5 @@ snet agent --at 0xD39321C654351b412F4D13B45E7020FE9f99f608 create-jobs --funded 
 Make call to example service, ```snet``` will automatically use last Job created:
 
 ```
-snet client call classify "{'image_type': 'jpg', 'image': `base64 -w 0 <jpeg_image_filename>`}" --agent-at 0xD39321C654351b412F4D13B45E7020FE9f99f608
+snet client call classify '{"image_type": "jpg", "image": "<jpeg_image_in_base64>"}' --agent-at 0xD39321C654351b412F4D13B45E7020FE9f99f608
 ```
