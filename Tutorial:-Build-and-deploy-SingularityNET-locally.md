@@ -4,6 +4,8 @@ This tutorial describes the process of building and deploying fully functional l
 
 ## Install prerequisites
 
+This document describes the process of environment setup in Ubuntu 18.04. Some commands can be different under other linux distributions.
+
 ### Go toolset
 
 - Go 1.10+
@@ -146,7 +148,7 @@ Install blockchain dependencies and snet-cli package in development mode.
 
 ```
 ./scripts/blockchain install
-pip install -e .
+pip3 install -e .
 ```
 
 After this ```snet``` command will be available. Create new identity to call SingularityNET using ```snet``` tool and make it default identity:
@@ -264,7 +266,7 @@ Install example-service dependencies:
 
 ```
 cd $SINGNET_REPOS/example-service 
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 ```
 
 Create snet-daemon configuration:
