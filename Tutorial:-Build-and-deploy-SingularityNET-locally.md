@@ -1,3 +1,10 @@
+## Table of contents
+
+- [Install prerequisites](#install-prerequisites)
+- [Deploy local environment](#deploy-local-environment)
+- [Start environment](#start-environment)
+- [Publish and run example-service](#publish-and-run-example-service)
+
 ## Overview
 
 This tutorial describes the process of building and deploying fully functional local SingularityNET environment. In such environment one can publish services, call them and have full control over local test blockchain network.
