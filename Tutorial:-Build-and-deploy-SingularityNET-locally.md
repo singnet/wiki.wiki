@@ -283,7 +283,7 @@ Please provide values to populate your service.json file
 
 Choose a name for your service: (default: "example-service")
 
-Choose the path to your service's model directory: (default: "model/")
+Choose the path to your service's spec directory: (default: "service_spec/")
 
 Choose an organization to register your service under: (default: "")
 ExampleOrganization
