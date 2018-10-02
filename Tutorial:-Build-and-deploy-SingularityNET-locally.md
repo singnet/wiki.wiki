@@ -136,6 +136,7 @@ cd snet-cli
 Install blockchain dependencies and snet-cli package in development mode.
 
 ```
+# you need python 3.6 here, with python 3.5 you will get an error
 ./scripts/blockchain install
 pip3 install -e .
 ```
