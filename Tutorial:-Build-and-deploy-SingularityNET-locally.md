@@ -335,7 +335,7 @@ cat > snetd.config.json << EOF
     "LOG_LEVEL": 5,
     "PASSTHROUGH_ENABLED": true,
     "PASSTHROUGH_ENDPOINT": "http://localhost:5001",
-    "POLL_SLEEP": "",
+    "POLL_SLEEP": "5s",
     "PRIVATE_KEY": "ba398df3130586b0d5e6ef3f757bf7fe8a1299d4b7268fdaae415952ed30ba87",
     "SERVICE_TYPE": "jsonrpc",
     "SSL_CERT": "",
